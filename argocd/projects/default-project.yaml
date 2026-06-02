@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: flask-portfolio
+  namespace: argocd
+spec:
+  description: Flask app portfolio project
+  sourceRepos:
+    - https://github.com/evilkobayashi/gitops-argocd
+    - https://github.com/evilkobayashi/k8s-homelab
+  destinations:
+    - namespace: flask-app
+      server: https://kubernetes.default.svc
+    - namespace: monitoring
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: ''
+      kind: Service
+    - group: networking.k8s.io
+      kind: Ingress
+    - group: autoscaling
+      kind: HorizontalPodAutoscaler
